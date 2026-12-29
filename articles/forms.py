@@ -6,6 +6,7 @@ class ArticleForm(forms.ModelForm):
     """Form for journalist article submission and editing."""
 
     def __init__(self, *args, user=None, **kwargs):
+        """Restrict journalist publisher choices to their publishers."""
         super().__init__(*args, **kwargs)
         if user is not None and user.role == "JOURNALIST":
             self.fields["publisher"].queryset = (

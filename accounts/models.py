@@ -6,6 +6,8 @@ class User(AbstractUser):
     """Custom account with an explicit application role and subscriptions."""
 
     class Role(models.TextChoices):
+        """Available roles within the news application."""
+
         READER = "READER", "Reader"
         JOURNALIST = "JOURNALIST", "Journalist"
         EDITOR = "EDITOR", "Editor"
@@ -31,4 +33,5 @@ class User(AbstractUser):
     )
 
     def __str__(self):
+        """Return the username and its displayed application role."""
         return f"{self.username} ({self.get_role_display()})"

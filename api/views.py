@@ -42,6 +42,7 @@ class TokenLoginView(APIView):
     authentication_classes = []
 
     def post(self, request):
+        """Authenticate credentials and return an API token."""
         from django.contrib.auth import authenticate
 
         user = authenticate(
@@ -88,9 +89,11 @@ class ArticleViewSet(viewsets.ModelViewSet):
         return super().get_permissions()
 
     def perform_create(self, serializer):
+        """Save a new article with the current user as its author."""
         serializer.save(author=self.request.user)
 
     def perform_update(self, serializer):
+        """Update an article when the user has permission."""
         instance = self.get_object()
         if (
             instance.author_id != self.request.user.id
@@ -100,6 +103,7 @@ class ArticleViewSet(viewsets.ModelViewSet):
         serializer.save()
 
     def perform_destroy(self, instance):
+        """Delete an article when the user has permission."""
         if (
             instance.author_id != self.request.user.id
             and self.request.user.role != User.Role.EDITOR
@@ -115,6 +119,7 @@ class SubscribedArticlesView(generics.ListAPIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
+        """Return approved articles from the reader subscriptions."""
         user = self.request.user
         if user.role != User.Role.READER:
             raise PermissionDenied(
@@ -141,6 +146,7 @@ class NewsletterViewSet(viewsets.ModelViewSet):
     ]
 
     def get_queryset(self):
+        """Return newsletters according to the user role."""
         queryset = Newsletter.objects.prefetch_related(
             "articles"
         ).select_related("author")
@@ -149,6 +155,7 @@ class NewsletterViewSet(viewsets.ModelViewSet):
         return queryset
 
     def get_permissions(self):
+        """Return the permissions required for the current action."""
         if self.action in ("create",):
             return [
                 permissions.IsAuthenticated(),
@@ -157,6 +164,7 @@ class NewsletterViewSet(viewsets.ModelViewSet):
         return super().get_permissions()
 
     def perform_create(self, serializer):
+        """Create a newsletter under the current user account."""
         if self.request.user.role not in (
             User.Role.JOURNALIST,
             User.Role.EDITOR,
@@ -167,6 +175,7 @@ class NewsletterViewSet(viewsets.ModelViewSet):
         serializer.save(author=self.request.user)
 
     def perform_update(self, serializer):
+        """Update a newsletter when the user has permission."""
         instance = self.get_object()
         if (
             instance.author_id != self.request.user.id
@@ -176,6 +185,7 @@ class NewsletterViewSet(viewsets.ModelViewSet):
         serializer.save()
 
     def perform_destroy(self, instance):
+        """Delete a newsletter when the user has permission."""
         if (
             instance.author_id != self.request.user.id
             and self.request.user.role != User.Role.EDITOR

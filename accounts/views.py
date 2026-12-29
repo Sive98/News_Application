@@ -1,12 +1,12 @@
 from django.contrib import messages
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect, render
 from django.views import View
 
 from accounts.forms import RegistrationForm
 from accounts.models import User
-from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied
 from publishers.models import Publisher
 
 
@@ -16,6 +16,7 @@ class RegisterView(View):
     template_name = "accounts/register.html"
 
     def get(self, request):
+        """Display the registration form."""
         if request.user.is_authenticated:
             return redirect("article-list")
         return render(
@@ -23,6 +24,7 @@ class RegisterView(View):
         )
 
     def post(self, request):
+        """Validate registration details and create the new account."""
         form = RegistrationForm(request.POST)
         if form.is_valid():
             user = form.save()

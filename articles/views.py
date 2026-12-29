@@ -10,6 +10,7 @@ from articles.models import Article
 
 
 def _is_editor(user):
+    """Check whether the authenticated user has the editor role."""
     return user.is_authenticated and user.role == User.Role.EDITOR
 
 

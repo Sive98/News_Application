@@ -13,4 +13,5 @@ class ApprovedArticleLog(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
+        """Describe the article approval log entry."""
         return f"Approval log for article {self.article_id}"

@@ -26,4 +26,5 @@ class Publisher(models.Model):
         ordering = ["name"]
 
     def __str__(self):
+        """Return the publisher name."""
         return self.name
