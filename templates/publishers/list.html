@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Publishers | The Daily Brief{% endblock %}
+{% block content %}
+<h1>Publishers</h1>
+{% for publisher in publishers %}
+<article><h2><a href="{% url 'publisher-detail' publisher.pk %}">{{ publisher.name }}</a></h2><p>{{ publisher.description }}</p></article>
+{% empty %}<section class="panel">No publishers have been added yet.</section>{% endfor %}
+{% endblock %}

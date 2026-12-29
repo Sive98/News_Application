@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor Editor
+    participant Web as Django View
+    participant DB as Database
+    participant Signal as post_save Signal
+    participant Mail as Email Backend
+    participant API as Internal REST API
+
+    Editor->>Web: Approve article
+    Web->>DB: Save approved=True
+    DB-->>Signal: post_save
+    Signal->>Mail: Email subscribers
+    Signal->>API: POST /api/approved/
+    API->>DB: Validate and log event
+    API-->>Signal: 201 Created
+    Web-->>Editor: Approval confirmation

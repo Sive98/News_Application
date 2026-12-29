@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ publisher.name }} | The Daily Brief{% endblock %}
+{% block content %}
+<h1>{{ publisher.name }}</h1><p>{{ publisher.description }}</p><h2>Approved articles</h2>
+{% for article in articles %}<article><h3><a href="{% url 'article-detail' article.pk %}">{{ article.title }}</a></h3><p>By {{ article.author.username }}</p></article>
+{% empty %}<p>No approved articles yet.</p>{% endfor %}
+{% endblock %}

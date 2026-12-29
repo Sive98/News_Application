@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Newsletters | The Daily Brief{% endblock %}
+{% block content %}
+<h1>Newsletters</h1>
+{% for newsletter in newsletters %}
+<article><h2><a href="{% url 'newsletter-detail' newsletter.pk %}">{{ newsletter.title }}</a></h2><p>{{ newsletter.description|truncatewords:30 }}</p><p class="muted">Curated by {{ newsletter.author.username }}</p></article>
+{% empty %}<section class="panel">No newsletters are available yet.</section>{% endfor %}
+{% endblock %}

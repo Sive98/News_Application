@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}The Daily Brief{% endblock %}</title>
+    <style>
+        :root { font-family: Arial, sans-serif; color: #202938; background: #f4f6f9; }
+        body { margin: 0; }
+        header { background: #15243a; color: white; padding: 1rem 5%; }
+        header a { color: white; text-decoration: none; margin-right: 1rem; }
+        main { max-width: 980px; margin: 2rem auto; padding: 0 1rem; }
+        .panel, article { background: white; padding: 1.2rem; margin: 1rem 0; border-radius: 8px; }
+        input, textarea, select { display: block; width: 100%; max-width: 650px; padding: .65rem; margin: .4rem 0 1rem; box-sizing: border-box; }
+        button, .button { background: #1c5d99; color: white; padding: .6rem 1rem; border: 0; border-radius: 4px; text-decoration: none; cursor: pointer; }
+        .muted { color: #667085; } .messages { padding: 0; list-style: none; }
+        .messages li { background: #e7f5ec; padding: .7rem; margin: .5rem 0; }
+        footer { text-align: center; color: #667085; padding: 2rem; }
+    </style>
+</head>
+<body>
+<header>
+    <strong><a href="{% url 'article-list' %}">The Daily Brief</a></strong>
+    {% if user.is_authenticated %}
+        <a href="{% url 'article-list' %}">Articles</a>
+        <a href="{% url 'publisher-list' %}">Publishers</a>
+        <a href="{% url 'newsletter-list' %}">Newsletters</a>
+        {% if user.role == "READER" %}<a href="{% url 'subscriptions' %}">My subscriptions</a>{% endif %}
+        {% if user.role == "JOURNALIST" %}<a href="{% url 'article-create' %}">Submit article</a>{% endif %}
+        {% if user.role == "JOURNALIST" or user.role == "EDITOR" %}<a href="{% url 'newsletter-create' %}">Create newsletter</a>{% endif %}
+        <span>{{ user.username }} ({{ user.get_role_display }})</span>
+        <form method="post" action="{% url 'logout' %}" style="display:inline">
+            {% csrf_token %}<button type="submit">Log out</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</header>
+<main>
+    {% if messages %}
+        <ul class="messages">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+<footer>Independent journalism. Informed communities.</footer>
+</body>
+</html>

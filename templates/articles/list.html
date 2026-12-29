@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Latest articles | The Daily Brief{% endblock %}
+{% block content %}
+<h1>Latest news</h1>
+<p class="muted">Stories from independent journalists and curated publications.</p>
+{% for article in articles %}
+<article>
+    <h2><a href="{% url 'article-detail' article.pk %}">{{ article.title }}</a></h2>
+    <p class="muted">By {{ article.author.username }}{% if article.publisher %} · {{ article.publisher.name }}{% endif %} · {{ article.created_at|date:"j M Y" }}</p>
+    <p>{{ article.content|truncatewords:35 }}</p>
+    {% if not article.approved %}<strong>Awaiting editorial approval</strong>{% endif %}
+</article>
+{% empty %}<section class="panel">No articles are available yet.</section>{% endfor %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | The Daily Brief{% endblock %}
+{% block content %}
+<section class="panel"><h1>{{ heading }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Save</button></form>
+</section>
+{% endblock %}

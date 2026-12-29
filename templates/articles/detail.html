@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | The Daily Brief{% endblock %}
+{% block content %}
+<article>
+<h1>{{ article.title }}</h1>
+<p class="muted">By {{ article.author.username }}{% if article.publisher %} · {{ article.publisher.name }}{% endif %} · {{ article.created_at|date:"j M Y" }}</p>
+{% if not article.approved %}<p><strong>Draft – not publicly approved</strong></p>{% endif %}
+<div>{{ article.content|linebreaks }}</div>
+{% if user == article.author or user.role == "EDITOR" %}
+    <p><a class="button" href="{% url 'article-edit' article.pk %}">Edit</a></p>
+    <form method="post" action="{% url 'article-delete' article.pk %}">{% csrf_token %}<button type="submit">Delete</button></form>
+{% endif %}
+{% if user.role == "EDITOR" and not article.approved %}
+    <form method="post" action="{% url 'article-approve' article.pk %}">{% csrf_token %}<button type="submit">Approve and distribute</button></form>
+{% endif %}
+</article>
+{% endblock %}

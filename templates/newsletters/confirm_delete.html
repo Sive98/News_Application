@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Delete newsletter | The Daily Brief{% endblock %}
+{% block content %}
+<section class="panel"><h1>Delete {{ newsletter.title }}?</h1>
+<form method="post">{% csrf_token %}<button type="submit">Confirm delete</button></form>
+</section>
+{% endblock %}

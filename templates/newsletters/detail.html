@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ newsletter.title }} | The Daily Brief{% endblock %}
+{% block content %}
+<article><h1>{{ newsletter.title }}</h1><p>{{ newsletter.description }}</p><p class="muted">Curated by {{ newsletter.author.username }}</p>
+<h2>Included articles</h2>
+{% for article in articles %}<p><a href="{% url 'article-detail' article.pk %}">{{ article.title }}</a></p>{% empty %}<p>No articles included.</p>{% endfor %}
+{% if user == newsletter.author or user.role == "EDITOR" %}
+<a class="button" href="{% url 'newsletter-edit' newsletter.pk %}">Edit</a>
+<a class="button" href="{% url 'newsletter-delete' newsletter.pk %}">Delete</a>
+{% endif %}
+</article>
+{% endblock %}

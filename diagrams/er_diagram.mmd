@@ -1,0 +1,7 @@
+erDiagram
+    USER ||--o{ ARTICLE : authors
+    USER ||--o{ NEWSLETTER : creates
+    PUBLISHER ||--o{ ARTICLE : publishes
+    USER }o--o{ PUBLISHER : subscribes_or_works_for
+    NEWSLETTER }o--o{ ARTICLE : contains
+    ARTICLE ||--o{ APPROVED_ARTICLE_LOG : logs
