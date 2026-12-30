@@ -134,3 +134,5 @@ REST_FRAMEWORK = {
     ),
     "PAGE_SIZE": 20,
 }
+
+LOGIN_REDIRECT_URL = "/articles/"
