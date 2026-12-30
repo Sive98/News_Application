@@ -1,9 +1,12 @@
-#!/usr/bin/env python
+﻿#!/usr/bin/env python
+"""Provide the command-line utility for managing the Django project."""
+
 import os
 import sys
 
 
 def main():
+    """Run Django management commands from the command line."""
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
     from django.core.management import execute_from_command_line
     execute_from_command_line(sys.argv)
