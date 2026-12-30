@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News Application &mdash; News Application 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Accounts" href="accounts.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            News Application
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Application Modules:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="accounts.html">Accounts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="articles.html">Articles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">REST API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="newsletters.html">Newsletters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="publishers.html">Publishers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Project Configuration</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">News Application</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">News Application</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="news-application">
+<h1>News Application<a class="headerlink" href="#news-application" title="Link to this heading"></a></h1>
+<section id="project-overview">
+<h2>Project Overview<a class="headerlink" href="#project-overview" title="Link to this heading"></a></h2>
+<p>The News Application is a Django-based web platform that allows users to
+access and manage news articles through role-based functionality.</p>
+<p>The application supports four main user roles:</p>
+<ul class="simple">
+<li><p><strong>Reader:</strong> Reads articles and manages subscriptions.</p></li>
+<li><p><strong>Journalist:</strong> Creates and manages news articles.</p></li>
+<li><p><strong>Editor:</strong> Reviews and approves submitted articles.</p></li>
+<li><p><strong>Publisher:</strong> Oversees the publication process.</p></li>
+</ul>
+</section>
+<section id="main-features">
+<h2>Main Features<a class="headerlink" href="#main-features" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>User registration and authentication.</p></li>
+<li><p>Role-based access control.</p></li>
+<li><p>Article creation, editing, and management.</p></li>
+<li><p>Article review and approval workflows.</p></li>
+<li><p>Reader subscriptions.</p></li>
+<li><p>Newsletter functionality.</p></li>
+<li><p>REST API endpoints for approved articles.</p></li>
+<li><p>Environment-based application configuration.</p></li>
+<li><p>MariaDB database integration.</p></li>
+</ul>
+</section>
+<section id="technology-stack">
+<h2>Technology Stack<a class="headerlink" href="#technology-stack" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Python</p></li>
+<li><p>Django</p></li>
+<li><p>Django REST Framework</p></li>
+<li><p>MariaDB</p></li>
+<li><p>Sphinx</p></li>
+</ul>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Clone the project repository.</p></li>
+<li><p>Create and activate a Python virtual environment.</p></li>
+<li><p>Install the project dependencies:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install -r requirements.txt</span>
+</pre></div>
+</div>
+</li>
+<li><p>Create a local <code class="docutils literal notranslate"><span class="pre">.env</span></code> file using <code class="docutils literal notranslate"><span class="pre">.env.example</span></code> as a reference.</p></li>
+<li><p>Apply database migrations:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python manage.py migrate</span>
+</pre></div>
+</div>
+</li>
+<li><p>Start the development server:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python manage.py runserver</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="building-the-documentation">
+<h2>Building the Documentation<a class="headerlink" href="#building-the-documentation" title="Link to this heading"></a></h2>
+<p>Generate the HTML documentation using:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m sphinx -b html docs/source docs/build/html</span>
+</pre></div>
+</div>
+<p>The generated documentation can be opened from
+<code class="docutils literal notranslate"><span class="pre">docs/build/html/index.html</span></code>.</p>
+</section>
+<section id="api-documentation">
+<h2>API Documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
+<p>The following sections provide automatically generated API documentation
+for the Django applications.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Application Modules:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="accounts.html">Accounts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="accounts.html#accounts.models.User"><code class="docutils literal notranslate"><span class="pre">User</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="accounts.html#accounts.forms.RegistrationForm"><code class="docutils literal notranslate"><span class="pre">RegistrationForm</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="accounts.html#accounts.views.RegisterView"><code class="docutils literal notranslate"><span class="pre">RegisterView</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="accounts.html#accounts.views.subscriptions"><code class="docutils literal notranslate"><span class="pre">subscriptions()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="accounts.html#accounts.signals.assign_role_group"><code class="docutils literal notranslate"><span class="pre">assign_role_group()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="accounts.html#accounts.signals.create_role_groups"><code class="docutils literal notranslate"><span class="pre">create_role_groups()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="articles.html">Articles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.models.Article"><code class="docutils literal notranslate"><span class="pre">Article</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.forms.ArticleForm"><code class="docutils literal notranslate"><span class="pre">ArticleForm</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.views.article_approve"><code class="docutils literal notranslate"><span class="pre">article_approve()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.views.article_create"><code class="docutils literal notranslate"><span class="pre">article_create()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.views.article_delete"><code class="docutils literal notranslate"><span class="pre">article_delete()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.views.article_detail"><code class="docutils literal notranslate"><span class="pre">article_detail()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.views.article_edit"><code class="docutils literal notranslate"><span class="pre">article_edit()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.views.article_list"><code class="docutils literal notranslate"><span class="pre">article_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.signals.notify_after_approval"><code class="docutils literal notranslate"><span class="pre">notify_after_approval()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="articles.html#articles.signals.remember_previous_approval"><code class="docutils literal notranslate"><span class="pre">remember_previous_approval()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">REST API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.serializers.ArticleSerializer"><code class="docutils literal notranslate"><span class="pre">ArticleSerializer</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.serializers.NewsletterSerializer"><code class="docutils literal notranslate"><span class="pre">NewsletterSerializer</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.serializers.PublisherSerializer"><code class="docutils literal notranslate"><span class="pre">PublisherSerializer</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.serializers.UserSerializer"><code class="docutils literal notranslate"><span class="pre">UserSerializer</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.permissions.ArticleObjectPermission"><code class="docutils literal notranslate"><span class="pre">ArticleObjectPermission</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.permissions.IsEditor"><code class="docutils literal notranslate"><span class="pre">IsEditor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.permissions.IsJournalist"><code class="docutils literal notranslate"><span class="pre">IsJournalist</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.permissions.NewsletterObjectPermission"><code class="docutils literal notranslate"><span class="pre">NewsletterObjectPermission</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.views.ArticleViewSet"><code class="docutils literal notranslate"><span class="pre">ArticleViewSet</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.views.NewsletterViewSet"><code class="docutils literal notranslate"><span class="pre">NewsletterViewSet</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.views.PublisherListView"><code class="docutils literal notranslate"><span class="pre">PublisherListView</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.views.SubscribedArticlesView"><code class="docutils literal notranslate"><span class="pre">SubscribedArticlesView</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.views.TokenLoginView"><code class="docutils literal notranslate"><span class="pre">TokenLoginView</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.views.UserListView"><code class="docutils literal notranslate"><span class="pre">UserListView</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api.views.approved_article_log"><code class="docutils literal notranslate"><span class="pre">approved_article_log()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="newsletters.html">Newsletters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="newsletters.html#newsletters.models.Newsletter"><code class="docutils literal notranslate"><span class="pre">Newsletter</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="newsletters.html#newsletters.forms.NewsletterForm"><code class="docutils literal notranslate"><span class="pre">NewsletterForm</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="newsletters.html#newsletters.views.newsletter_create"><code class="docutils literal notranslate"><span class="pre">newsletter_create()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="newsletters.html#newsletters.views.newsletter_delete"><code class="docutils literal notranslate"><span class="pre">newsletter_delete()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="newsletters.html#newsletters.views.newsletter_detail"><code class="docutils literal notranslate"><span class="pre">newsletter_detail()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="newsletters.html#newsletters.views.newsletter_edit"><code class="docutils literal notranslate"><span class="pre">newsletter_edit()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="newsletters.html#newsletters.views.newsletter_list"><code class="docutils literal notranslate"><span class="pre">newsletter_list()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="publishers.html">Publishers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="publishers.html#publishers.models.Publisher"><code class="docutils literal notranslate"><span class="pre">Publisher</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishers.html#publishers.views.publisher_detail"><code class="docutils literal notranslate"><span class="pre">publisher_detail()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishers.html#publishers.views.publisher_list"><code class="docutils literal notranslate"><span class="pre">publisher_list()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Project Configuration</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="accounts.html" class="btn btn-neutral float-right" title="Accounts" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Sive Myolwa.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

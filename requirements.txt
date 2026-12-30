@@ -4,3 +4,6 @@ requests>=2.32,<3.0
 flake8>=7.0,<8.0
 mysqlclient>=2.2,<3.0
 python-dotenv>=1.0,<2.0
+
+sphinx>=9.2,<10.0
+sphinx-rtd-theme>=3.1,<4.0
