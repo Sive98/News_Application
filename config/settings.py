@@ -1,3 +1,5 @@
+﻿"""Define Django settings using environment-based configuration."""
+
 import os
 from pathlib import Path
 
@@ -136,3 +138,4 @@ REST_FRAMEWORK = {
 }
 
 LOGIN_REDIRECT_URL = "/articles/"
+
