@@ -56,6 +56,42 @@ class Article(models.Model):
                 {"approved_by": "Only editors may approve articles."}
             )
 
+    def save(self, *args, **kwargs):
+        """Reset approval when an approved article's content changes."""
+        update_fields = kwargs.get("update_fields")
+
+        if self.pk:
+            original = type(self).objects.filter(pk=self.pk).values(
+                "title", "content"
+            ).first()
+
+            if original:
+                title_changed = (
+                    self.title != original["title"]
+                    and (
+                        update_fields is None
+                        or "title" in update_fields
+                    )
+                )
+                content_changed = (
+                    self.content != original["content"]
+                    and (
+                        update_fields is None
+                        or "content" in update_fields
+                    )
+                )
+
+                if title_changed or content_changed:
+                    self.approved = False
+                    self.approved_by = None
+
+                    if update_fields is not None:
+                        kwargs["update_fields"] = (
+                            set(update_fields) | {"approved", "approved_by"}
+                        )
+
+        super().save(*args, **kwargs)
+
     def __str__(self):
         """Return the article title."""
         return self.title

@@ -13,3 +13,5 @@ staticfiles/
 *.log
 
 .snapshots/
+
+docs/build/

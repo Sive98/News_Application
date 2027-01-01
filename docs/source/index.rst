@@ -7,22 +7,25 @@ Project Overview
 The News Application is a Django-based web platform that allows users to
 access and manage news articles through role-based functionality.
 
-The application supports four main user roles:
+The application supports three main user roles:
 
-* **Reader:** Reads articles and manages subscriptions.
-* **Journalist:** Creates and manages news articles.
-* **Editor:** Reviews and approves submitted articles.
-* **Publisher:** Oversees the publication process.
+* **Reader:** Reads approved articles, views newsletters and manages subscriptions.
+* **Journalist:** Creates and manages articles and newsletters.
+* **Editor:** Reviews and approves articles and manages editorial content.
+
+Publishers are organisations associated with journalists, editors and
+articles.
 
 Main Features
 -------------
 
 * User registration and authentication.
 * Role-based access control.
-* Article creation, editing, and management.
+* Article creation, editing and management.
 * Article review and approval workflows.
-* Reader subscriptions.
-* Newsletter functionality.
+* Automatic approval reset when approved article content changes.
+* Reader subscriptions to publishers and journalists.
+* Newsletter creation and management.
 * REST API endpoints for approved articles.
 * Environment-based application configuration.
 * MariaDB database integration.
@@ -75,8 +78,11 @@ The generated documentation can be opened from
 API Documentation
 -----------------
 
-The following sections provide automatically generated API documentation
-for the Django applications.
+The following sections provide documentation for the Django applications
+and their functionality.
+
+Documentation Contents
+----------------------
 
 .. toctree::
    :maxdepth: 2
@@ -88,3 +94,4 @@ for the Django applications.
    newsletters
    publishers
    configuration
+   requirements_and_design

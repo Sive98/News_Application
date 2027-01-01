@@ -1,3 +1,6 @@
+
+"""Define URL routes for the News Application API."""
+
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 from rest_framework.authtoken.views import obtain_auth_token
@@ -11,6 +14,8 @@ from api.views import (
     UserListView,
     approved_article_log,
 )
+
+app_name = "api"
 
 router = DefaultRouter()
 router.register("articles", ArticleViewSet, basename="article")

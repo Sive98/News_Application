@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="690" viewBox="0 0 1100 690">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#52677f"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f7fb"/>
+<text x="40" y="48" font-family="Arial" font-size="27" font-weight="bold" fill="#183153">News Application - Use Case Diagram</text>
+<rect x="70" y="130" width="230" height="52" rx="10" fill="#e5eef8" stroke="#52749b" stroke-width="2"/>
+<text x="84" y="162" font-family="Arial" font-size="16" font-weight="bold" fill="#183153">Reader</text>
+<rect x="70" y="250" width="230" height="52" rx="10" fill="#e5eef8" stroke="#52749b" stroke-width="2"/>
+<text x="84" y="282" font-family="Arial" font-size="16" font-weight="bold" fill="#183153">Journalist</text>
+<rect x="70" y="370" width="230" height="52" rx="10" fill="#e5eef8" stroke="#52749b" stroke-width="2"/>
+<text x="84" y="402" font-family="Arial" font-size="16" font-weight="bold" fill="#183153">Editor</text>
+<rect x="70" y="490" width="230" height="52" rx="10" fill="#e5eef8" stroke="#52749b" stroke-width="2"/>
+<text x="84" y="522" font-family="Arial" font-size="16" font-weight="bold" fill="#183153">Publisher organisation</text>
+<rect x="480" y="100" width="430" height="45" rx="22" fill="#ffffff" stroke="#6b8eae" stroke-width="2"/>
+<text x="498" y="128" font-family="Arial" font-size="15" font-weight="normal" fill="#34465d">View approved articles</text>
+<rect x="480" y="165" width="430" height="45" rx="22" fill="#ffffff" stroke="#6b8eae" stroke-width="2"/>
+<text x="498" y="193" font-family="Arial" font-size="15" font-weight="normal" fill="#34465d">Manage subscriptions</text>
+<rect x="480" y="230" width="430" height="45" rx="22" fill="#ffffff" stroke="#6b8eae" stroke-width="2"/>
+<text x="498" y="258" font-family="Arial" font-size="15" font-weight="normal" fill="#34465d">View newsletters</text>
+<rect x="480" y="295" width="430" height="45" rx="22" fill="#ffffff" stroke="#6b8eae" stroke-width="2"/>
+<text x="498" y="323" font-family="Arial" font-size="15" font-weight="normal" fill="#34465d">Create and manage articles</text>
+<rect x="480" y="360" width="430" height="45" rx="22" fill="#ffffff" stroke="#6b8eae" stroke-width="2"/>
+<text x="498" y="388" font-family="Arial" font-size="15" font-weight="normal" fill="#34465d">Create newsletters</text>
+<rect x="480" y="425" width="430" height="45" rx="22" fill="#ffffff" stroke="#6b8eae" stroke-width="2"/>
+<text x="498" y="453" font-family="Arial" font-size="15" font-weight="normal" fill="#34465d">Review and approve articles</text>
+<rect x="480" y="490" width="430" height="45" rx="22" fill="#ffffff" stroke="#6b8eae" stroke-width="2"/>
+<text x="498" y="518" font-family="Arial" font-size="15" font-weight="normal" fill="#34465d">Manage editorial content</text>
+<rect x="480" y="555" width="430" height="45" rx="22" fill="#ffffff" stroke="#6b8eae" stroke-width="2"/>
+<text x="498" y="583" font-family="Arial" font-size="15" font-weight="normal" fill="#34465d">Associate staff with publisher</text>
+<path d="M300 156 L480 122" stroke="#8295aa" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300 156 L480 187" stroke="#8295aa" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300 156 L480 252" stroke="#8295aa" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300 276 L480 317" stroke="#8295aa" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300 276 L480 382" stroke="#8295aa" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300 396 L480 447" stroke="#8295aa" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300 396 L480 512" stroke="#8295aa" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M300 516 L480 577" stroke="#8295aa" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="70" y="625" font-family="Arial" font-size="14" font-weight="normal" fill="#52677f">Publisher is an organisation, not an application user role.</text>
+</svg>

@@ -1,4 +1,4 @@
-﻿"""Configure Sphinx documentation for the News Application."""
+"""Configure Sphinx documentation for the News Application."""
 
 import os
 import sys
@@ -26,12 +26,15 @@ os.environ.setdefault("MYSQL_PORT", "3306")
 
 os.environ.setdefault("DEFAULT_FROM_EMAIL", "docs@example.com")
 os.environ.setdefault("INTERNAL_API_SECRET", "documentation-placeholder")
-os.environ.setdefault("INTERNAL_API_URL", "http://127.0.0.1:8000/api/approved/")
+os.environ.setdefault(
+    "INTERNAL_API_URL",
+    "http://127.0.0.1:8000/api/approved/",
+)
 
 # Initialise Django for automatic documentation.
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
-import django
+import django  # noqa: E402
 django.setup()
 
 # Project information.

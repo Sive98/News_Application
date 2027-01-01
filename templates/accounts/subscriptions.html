@@ -1,0 +1,51 @@
+﻿{% extends "base.html" %}
+
+{% block title %}My subscriptions | The Daily Brief{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>My subscriptions</h1>
+    <p>Choose the publishers and journalists whose articles you would like to follow.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <h2>Publishers</h2>
+
+        {% for publisher in publishers %}
+            <label>
+                <input
+                    type="checkbox"
+                    name="publishers"
+                    value="{{ publisher.pk }}"
+                    {% if publisher.pk in selected_publishers %}checked{% endif %}
+                >
+                <strong>{{ publisher.name }}</strong>
+            </label>
+            {% if publisher.description %}
+                <p class="muted">{{ publisher.description }}</p>
+            {% endif %}
+        {% empty %}
+            <p>No publishers are currently available.</p>
+        {% endfor %}
+
+        <h2>Journalists</h2>
+
+        {% for journalist in journalists %}
+            <label>
+                <input
+                    type="checkbox"
+                    name="journalists"
+                    value="{{ journalist.pk }}"
+                    {% if journalist.pk in selected_journalists %}checked{% endif %}
+                >
+                {{ journalist.username }}
+            </label>
+        {% empty %}
+            <p>No active journalists are currently available.</p>
+        {% endfor %}
+
+        <button type="submit">Save subscriptions</button>
+    </form>
+</section>
+{% endblock %}

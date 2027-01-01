@@ -1,7 +1,51 @@
-erDiagram
+﻿erDiagram
+    USER {
+        int id PK
+        string username
+        string email
+        string role
+    }
+
+    PUBLISHER {
+        int id PK
+        string name
+        string description
+        datetime created_at
+    }
+
+    ARTICLE {
+        int id PK
+        string title
+        text content
+        int author_id FK
+        int publisher_id FK
+        boolean approved
+        int approved_by_id FK
+        datetime created_at
+        datetime updated_at
+    }
+
+    NEWSLETTER {
+        int id PK
+        string title
+        text description
+        int author_id FK
+        datetime created_at
+    }
+
+    APPROVED_ARTICLE_LOG {
+        int id PK
+        int article_id FK
+        int response_status
+        datetime created_at
+    }
+
     USER ||--o{ ARTICLE : authors
+    USER o|--o{ ARTICLE : approves
+    PUBLISHER o|--o{ ARTICLE : publishes
     USER ||--o{ NEWSLETTER : creates
-    PUBLISHER ||--o{ ARTICLE : publishes
-    USER }o--o{ PUBLISHER : subscribes_or_works_for
+    ARTICLE ||--o{ APPROVED_ARTICLE_LOG : records
+    USER }o--o{ PUBLISHER : subscribes
+    USER }o--o{ USER : follows
+    PUBLISHER }o--o{ USER : employs
     NEWSLETTER }o--o{ ARTICLE : contains
-    ARTICLE ||--o{ APPROVED_ARTICLE_LOG : logs
